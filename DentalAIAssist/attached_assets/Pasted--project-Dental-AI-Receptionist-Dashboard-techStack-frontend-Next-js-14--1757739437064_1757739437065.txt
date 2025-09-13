@@ -1,0 +1,120 @@
+{
+  "project": "Dental AI Receptionist Dashboard",
+  "techStack": {
+    "frontend": ["Next.js 14", "TailwindCSS"],
+    "backend": ["Node.js", "Google Sheets API", "Supabase"],
+    "stateManagement": ["React Query", "Zustand"],
+    "auth": ["Supabase Auth (email/password, OTP, Google)", "JWT for API routes"],
+    "integration": ["Chatbot API", "WhatsApp/Email API (Twilio/SendGrid)"]
+  },
+  "googleSheets": {
+    "sheetUrl": "https://docs.google.com/spreadsheets/d/16n2x4-HRMwGVU4fTXd7DMErqedr6EDZN3X5VVJFL-kE/export?format=csv",
+    "fields": [
+      "Patient_Name",
+      "Phone_number",
+      "Email",
+      "Questions___Concerns",
+      "Appointment_date",
+      "Appointment_time"
+    ],
+    "features": [
+      "CRUD operations (Create, Read, Update, Delete)",
+      "Auto-sync between Dashboard ↔ Google Sheets",
+      "Real-time updates when chatbot logs new data",
+      "Sync Google Sheets data into Supabase (backup + relational queries)"
+    ]
+  },
+  "supabase": {
+    "features": [
+      "Central database to mirror Google Sheets data",
+      "Auth system (staff/doctor login with email + password/OTP/Google)",
+      "Role-based access control (admin, doctor, receptionist)",
+      "Real-time updates: Supabase listens for changes and pushes to dashboard"
+    ],
+    "tables": [
+      "patients",
+      "doctors",
+      "appointments",
+      "complaints",
+      "users"
+    ]
+  },
+  "ui": {
+    "authPages": {
+      "login": {
+        "fields": ["email", "password"],
+        "features": ["Forgot password", "Supabase session handling", "Role-based redirect"]
+      },
+      "signup": {
+        "fields": ["email", "password", "role"],
+        "enabledFor": ["Admin only"]
+      }
+    },
+    "dashboardOverview": {
+      "statsCards": ["Total Patients", "Total Doctors"],
+      "appointmentsTable": ["Name", "Phone", "Dentist", "Time", "Actions"],
+      "widgets": {
+        "tomorrowAppointments": "List with quick Contact buttons",
+        "complaints": "Customer complaints list with timestamp + preview"
+      }
+    },
+    "sidebarNavigation": [
+      "Overview",
+      "Doctors",
+      "Patients",
+      "Appointments",
+      "Settings"
+    ],
+    "design": {
+      "style": "Modern, clean healthcare dashboard",
+      "responsive": true,
+      "darkMode": true
+    }
+  },
+  "chatbotIntegration": {
+    "features": [
+      "Log new patients and appointments into Sheets",
+      "Fetch availability from Sheets",
+      "Send reminders (WhatsApp/Email)",
+      "Ensure real-time consistency with dashboard",
+      "Sync chatbot-created records into Supabase"
+    ]
+  },
+  "projectStructure": {
+    "app": [
+      "overview",
+      "doctors",
+      "patients",
+      "appointments",
+      "settings",
+      "auth/login",
+      "auth/signup",
+      "api/sheets",
+      "api/chatbot",
+      "api/supabase"
+    ],
+    "components": [
+      "Sidebar.tsx",
+      "StatsCard.tsx",
+      "AppointmentTable.tsx",
+      "ComplaintWidget.tsx",
+      "TomorrowWidget.tsx",
+      "AuthForm.tsx"
+    ],
+    "hooks": ["useSheets.ts", "useChatbot.ts", "useSupabase.ts"],
+    "lib": ["googleSheets.ts", "supabaseClient.ts"],
+    "utils": ["auth.ts", "constants.ts"],
+    "styles": ["globals.css"]
+  },
+  "demoData": {
+    "patients": 5,
+    "doctors": 3,
+    "appointments": 10,
+    "complaints": 3,
+    "users": [
+      { "email": "admin@dental.com", "role": "admin" },
+      { "email": "doctor@dental.com", "role": "doctor" },
+      { "email": "reception@dental.com", "role": "receptionist" }
+    ]
+  }
+}
